@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="name desc">
+  <title id="name">LeafPDF</title>
+  <desc id="desc">A desktop-sized PDF editor in one offline file.</desc>
+  <defs>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#98c1b6" opacity=".48"/>
+    </pattern>
+    <clipPath id="edges"><rect width="1200" height="320" rx="26"/></clipPath>
+  </defs>
+  <g clip-path="url(#edges)">
+    <rect width="1200" height="320" fill="#eef7f3"/>
+    <path d="M680 0H1200V320H605Q735 184 680 0" fill="#dcf1e9"/>
+    <path d="M700 0H1200V320H615Q750 176 700 0" fill="url(#dots)"/>
+    <g transform="translate(68 93) scale(2.35)">
+      <rect width="32" height="32" rx="8" fill="#087f71"/>
+      <path fill="white" d="M8 23.5C3.75 11.25 13 6 25.25 6Q26 28 10 24.75Q12 20 20.5 11.25Q11.5 17 8 23.5"/>
+    </g>
+    <g font-family="Segoe UI,Arial,sans-serif" fill="#153d37">
+      <text x="165" y="161" font-size="88" font-weight="700" letter-spacing="-4">LeafPDF</text>
+      <text x="70" y="225" font-size="32" fill="#325c55">Edit PDFs on your own device.</text>
+    </g>
+    <g transform="translate(715 15) scale(1.52)" fill="none">
+      <ellipse cx="151" cy="161" rx="108" ry="13" fill="#d5e6e0"/>
+      <g transform="rotate(-15 119 94)"><rect x="65" y="27" width="105" height="129" rx="9" fill="#9bdacf" stroke="#173e39" stroke-width="2.5"/>
+      <path d="M80 48h28M80 58h16" stroke="#197669" stroke-width="4" stroke-linecap="round"/></g>
+      <g transform="rotate(7 162 89)">
+        <path d="M110 24Q110 14 120 14H194L222 42V146Q222 156 212 156H120Q110 156 110 146Z" fill="#fff" stroke="#183e39" stroke-width="2.5"/>
+        <path d="M194 14V35Q194 42 201 42H222" stroke="#183e39" stroke-width="2.5" fill="#d4eee7"/>
+        <path d="M128 49H168" stroke="#183e39" stroke-width="8" stroke-linecap="round"/>
+        <path d="M128 70H199M128 83H191M128 96H173" stroke="#9eb7b3" stroke-width="4" stroke-linecap="round"/>
+        <path d="M124 82L180 82" stroke="#f5cb55" stroke-width="12" opacity=".7"/>
+        <path d="M126 132Q151 111 145 123T157 126T167 127L185 120" stroke="#087f71" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <g transform="rotate(42 217 105)" stroke="#173e39" stroke-width="2.5" stroke-linejoin="round">
+        <path d="M207 68Q207 63 212 63H222Q227 63 227 68V139L217 160L207 139Z" fill="#ffac85"/>
+        <path d="M207 139H227L217 160Z" fill="#fff1d3"/><path d="M214 153H220L217 160Z" fill="#173e39"/>
+        <path d="M207 78H227M214 82V138" /><path d="M207 70H227" stroke="white"/>
+      </g>
+      <path d="M45 89L29 87M51 74L40 64M242 43l10-12M248 57l16-3M61 125l-8 5" stroke="#188679" stroke-width="3.5" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>
