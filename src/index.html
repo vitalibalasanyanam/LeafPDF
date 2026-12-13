@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'sha256-APP_HASH' blob: 'wasm-unsafe-eval'; worker-src blob: HOST_WORKERS; img-src data: blob: HOST_IMAGES; style-src 'unsafe-inline'; font-src data: blob:; connect-src blob: data:; manifest-src HOST_MANIFEST">
+<meta name="referrer" content="no-referrer">
+<!-- HOST_HEAD -->
+<title>LeafPDF</title>
+<style>/*CSS*/</style>
+</head>
+<body>
+<header>
+  <div class="brand"><svg viewBox="0 0 32 32" width="32" height="32"><rect width="32" height="32" rx="8" fill="#087f71"/><path fill="white" d="M8 23.5C3.75 11.25 13 6 25.25 6Q26 28 10 24.75Q12 20 20.5 11.25Q11.5 17 8 23.5"/></svg>LeafPDF</div>
+  <span class="sep"></span><button id="open" data-i="folder">Open PDF</button>
+  <button id="new" class="editing" data-i="plus" title="New blank PDF">New</button>
+  <div id="filename"></div>
+  <!-- HOST_INSTALL -->
+  <div class="actions editing">
+    <button id="undo" title="Undo (Ctrl+Z)" data-i="undo"></button><button id="redo" title="Redo (Ctrl+Y)" data-i="redo"></button>
+    <span class="sep"></span><button class="primary" id="save" data-i="download">Save a copy</button>
+  </div>
+  <button id="help" data-i="help" title="Help and licenses"></button>
+</header>
+<main id="start">
+  <div id="welcome">
+    <svg class="art" viewBox="0 0 300 192" fill="none" aria-hidden="true">
+      <ellipse cx="151" cy="161" rx="108" ry="13" fill="#d5e6e0"/>
+      <g transform="rotate(-15 119 94)"><rect x="65" y="27" width="105" height="129" rx="9" fill="#9bdacf" stroke="#173e39" stroke-width="2.5"/>
+      <path d="M80 48h28M80 58h16" stroke="#197669" stroke-width="4" stroke-linecap="round"/></g>
+      <g transform="rotate(7 162 89)">
+        <path d="M110 24Q110 14 120 14H194L222 42V146Q222 156 212 156H120Q110 156 110 146Z" fill="#fff" stroke="#183e39" stroke-width="2.5"/>
+        <path d="M194 14V35Q194 42 201 42H222" stroke="#183e39" stroke-width="2.5" fill="#d4eee7"/>
+        <path d="M128 49H168" stroke="#183e39" stroke-width="8" stroke-linecap="round"/>
+        <path d="M128 70H199M128 83H191M128 96H173" stroke="#9eb7b3" stroke-width="4" stroke-linecap="round"/>
+        <path d="M124 82L180 82" stroke="#f5cb55" stroke-width="12" opacity=".7"/>
+        <path d="M126 132Q151 111 145 123T157 126T167 127L185 120" stroke="#087f71" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <g transform="rotate(42 217 105)" stroke="#173e39" stroke-width="2.5" stroke-linejoin="round">
+        <path d="M207 68Q207 63 212 63H222Q227 63 227 68V139L217 160L207 139Z" fill="#ffac85"/>
+        <path d="M207 139H227L217 160Z" fill="#fff1d3"/><path d="M214 153H220L217 160Z" fill="#173e39"/>
+        <path d="M207 78H227M214 82V138" /><path d="M207 70H227" stroke="white"/>
+      </g>
+      <path d="M45 89L29 87M51 74L40 64M242 43l10-12M248 57l16-3M61 125l-8 5" stroke="#188679" stroke-width="3.5" stroke-linecap="round"/>
+    </svg>
+    <h1>Edit a PDF</h1>
+    <p>Drop a PDF here or choose a file from your computer.</p>
+    <div class="actions"><button class="primary" id="choose" data-i="folder">Open PDF</button><button id="blank" class="outline" data-i="plus">New blank PDF</button></div>
+  </div>
+</main>
+<section class="editing" id="editor">
+  <div id="tools">
+    <button data-tool="select" data-i="pointer" title="Select and move (V)">Select</button>
+    <button data-tool="text" data-i="type" title="Add text (T)">Text</button>
+    <button data-tool="highlight" data-i="marker" title="Highlight (H)">Highlight</button>
+    <button data-tool="pen" data-i="pen" title="Freehand pen (P)">Pen</button>
+    <button data-tool="box" data-i="box" title="Draw rectangle (R)">Box</button>
+    <button data-tool="image" data-i="image" title="Place a PNG or JPEG (I)">Image</button>
+    <span class="sep"></span>
+    <div id="colors"></div>
+    <label id="sizeLabel">Size <select id="size" aria-label="Size in points"></select></label>
+    <button id="erase" title="Delete selected item (Del)" data-i="trash"></button>
+  </div>
+  <div id="workspace">
+    <aside>
+      <div class="sectionTitle">Pages <span id="count"></span></div>
+      <div id="pages"></div>
+      <button id="add" class="outline" data-i="plus">Add page</button>
+    </aside>
+    <div id="stage"><div id="paper"><canvas id="base"></canvas><canvas id="overlay"></canvas></div></div>
+  </div>
+  <div id="bar">
+    <div class="actions"><button id="previous" data-i="left" title="Previous page"></button><span id="pageNumber"></span><button id="next" data-i="right" title="Next page"></button></div>
+    <div class="actions"><button id="earlier" data-i="up" title="Move page earlier"></button><button id="later" data-i="down" title="Move page later"></button>
+      <span class="sep"></span><button id="rotate" data-i="rotate" title="Rotate clockwise">Rotate</button><button id="remove" data-i="trash" title="Delete page">Delete page</button>
+    </div>
+    <div class="actions"><button id="minus" data-i="minus" title="Zoom out"></button><button id="zoom" title="Reset to 100%"></button><button id="plus" data-i="plus" title="Zoom in"></button><button id="fit" data-i="fit" title="Fit page"></button></div>
+  </div>
+</section>
+<footer><span data-i="lock">Offline &nbsp;·&nbsp; Files stay on this device</span><span id="hint"></span><button id="about">LeafPDF 1.1</button></footer>
+<dialog id="info"><h2>LeafPDF</h2><p>Add text, highlight, draw or place images. Choose Select to move an addition, resize an image or double-click added text to edit it.</p>
+<p>Use Ctrl+O to open, Ctrl+S to save a copy, Ctrl+Z to undo and Ctrl+Y to redo. Delete removes a selected item. Escape cancels a drawing or text edit.</p>
+<p>Added content becomes part of the saved page. Existing text cannot be rewritten. Covering text does not securely redact it. Use unsigned, unencrypted PDFs.</p>
+<details><summary>Open-source licenses</summary><pre id="licenses"></pre></details><form method="dialog"><button class="primary">Close</button></form></dialog>
+<dialog id="typeDialog"><form method="dialog"><h2 id="typeTitle">Add text</h2><textarea id="words" autocomplete="off" spellcheck="false" placeholder="Type here…" rows="4" maxlength="5000"></textarea>
+<div class="actions"><button value="cancel">Cancel</button><button class="primary" id="apply" value="apply">Add text</button></div></form></dialog>
+<div id="notice" role="status" hidden></div>
+<input id="file" type="file" accept=".pdf,application/pdf" hidden>
+<input id="picture" type="file" accept="image/png,image/jpeg" hidden>
+<script type="module">/*APP*/</script>
+</body>
+</html>
